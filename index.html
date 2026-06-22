@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFT LOG</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+  :root {
+    --orange: #FF6B00;
+    --yellow: #FFD600;
+    --pink: #FF3D6B;
+    --bg: #F7F5F0;
+    --white: #FFFFFF;
+    --dark: #1A1A2E;
+    --mid: #6B6B80;
+    --card: #FFFFFF;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
+    padding: 20px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: 40px; top: 50px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .header-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: white;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+    position: relative;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--white);
+    border-bottom: 2px solid #EBEBEB;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mid);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  /* PANELS */
+  .panel { display: none; padding: 16px; }
+  .panel.active { display: block; }
+
+  /* LOG PANEL */
+  .date-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--dark);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin: 20px 0 8px;
+  }
+
+  .exercise-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .exercise-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .exercise-name-input {
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #EBEBEB;
+    padding: 6px 4px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    background: transparent;
+    outline: none;
+  }
+  .exercise-name-input:focus { border-bottom-color: var(--orange); }
+  .exercise-name-input::placeholder { color: #CCC; font-weight: 400; }
+
+  .sets-table { width: 100%; }
+  .sets-header {
+    display: grid;
+    grid-template-columns: 32px 1fr 1fr 1fr 28px;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #EBEBEB;
+    margin-bottom: 6px;
+  }
+  .set-row {
+    display: grid;
+    grid-template-columns: 32px 1fr 1fr 1fr 28px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .set-num {
+    width: 24px; height: 24px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: white;
+  }
+  .set-input {
+    border: 1.5px solid #EBEBEB;
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .set-input:focus { border-color: var(--orange); }
+  .set-unit { font-size: 10px; color: var(--mid); text-align: center; }
+
+  .btn-add-set {
+    display: flex; align-items: center; gap: 4px;
+    background: none; border: 1.5px dashed #DDD;
+    border-radius: 8px; padding: 6px 10px;
+    font-size: 12px; color: var(--mid);
+    cursor: pointer; width: 100%; justify-content: center;
+    margin-top: 4px; transition: all 0.2s;
+  }
+  .btn-add-set:hover { border-color: var(--orange); color: var(--orange); }
+
+  .btn-del { background: none; border: none; cursor: pointer; color: #CCC; font-size: 16px; padding: 2px; }
+  .btn-del:hover { color: var(--pink); }
+
+  .btn-add-exercise {
+    width: 100%;
+    background: linear-gradient(135deg, #FFF3E8, #FFF8E0);
+    border: 2px dashed var(--orange);
+    border-radius: var(--radius);
+    padding: 14px;
+    font-size: 14px; font-weight: 700;
+    color: var(--orange);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .btn-add-exercise:hover { background: #FFECE0; }
+
+  /* Cardio */
+  .cardio-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cardio-field label {
+    font-size: 10px; color: var(--mid);
+    display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: 1px;
+  }
+  .cardio-field input {
+    width: 100%;
+    border: 1.5px solid #EBEBEB;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: 'Noto Sans JP', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cardio-field input:focus { border-color: var(--orange); }
+
+  .btn-save {
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange), var(--pink));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 18px;
+    font-size: 17px; font-weight: 900;
+    font-family: 'Noto Sans JP', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 24px;
+    box-shadow: 0 6px 20px rgba(255,107,0,0.35);
+    transition: all 0.2s;
+  }
+  .btn-save:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,107,0,0.4); }
+  .btn-save:active { transform: translateY(0); }
+
+  /* PROGRESS PANEL */
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 11px; color: var(--mid); margin-top: 4px; font-weight: 700; letter-spacing: 1px; }
+
+  .exercise-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .exercise-tabs::-webkit-scrollbar { display: none; }
+  .ex-tab {
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    background: var(--white);
+    border: 2px solid #EBEBEB;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ex-tab.active {
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    border-color: transparent;
+    color: white;
+  }
+
+  .chart-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 12px;
+  }
+  .chart-title {
+    font-size: 13px; font-weight: 900;
+    color: var(--dark); margin-bottom: 4px;
+  }
+  .chart-subtitle { font-size: 11px; color: var(--mid); margin-bottom: 14px; }
+
+  canvas { width: 100% !important; display: block; }
+
+  /* PR BADGE */
+  .pr-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, var(--pink), var(--orange));
+    color: white;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    animation: prPop 0.4s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+  }
+  @keyframes prPop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* PR EXPLOSION */
+  .pr-explosion {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pr-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--orange);
+    text-shadow: 4px 4px 0 var(--yellow), -2px -2px 0 var(--pink);
+    animation: explode 1.2s forwards;
+    opacity: 0;
+  }
+  @keyframes explode {
+    0% { transform: scale(0.3) rotate(-10deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(5deg); opacity: 1; }
+    80% { transform: scale(1.1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 0; }
+  }
+
+  /* HISTORY */
+  .history-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .history-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .history-item {
+    font-size: 13px;
+    color: var(--mid);
+    padding: 4px 0;
+    border-bottom: 1px solid #F3F3F3;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-weight {
+    font-weight: 700; color: var(--dark);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--mid);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; line-height: 1.6; }
+
+  /* LEVEL */
+  .level-card {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D2D50 100%);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .level-card::before {
+    content: '';
+    position: absolute;
+    right: -20px; top: -20px;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  .level-label { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; }
+  .level-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .level-bar-bg {
+    background: rgba(255,255,255,0.1);
+    border-radius: 999px;
+    height: 8px;
+    margin: 10px 0 6px;
+    overflow: hidden;
+  }
+  .level-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    transition: width 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+  }
+  .level-next { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    opacity: 0;
+    animation: confettiFall 1.5s forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes confettiFall {
+    0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(300px) rotate(720deg); }
+  }
+
+  /* LOCK SCREEN */
+  #lock-screen {
+    position: fixed; inset: 0;
+    z-index: 2000;
+    background: linear-gradient(160deg, var(--orange) 0%, var(--yellow) 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  #lock-screen.hidden { display: none; }
+  .lock-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: white; letter-spacing: 5px;
+    line-height: 1; text-shadow: 2px 3px 0 rgba(0,0,0,0.15);
+  }
+  .lock-prompt {
+    color: white; font-size: 14px; font-weight: 700;
+    margin-top: 24px; letter-spacing: 1px; min-height: 20px;
+    text-align: center;
+  }
+  .lock-error { color: #fff; background: rgba(255,61,107,0.9); }
+  .pin-dots { display: flex; gap: 14px; margin: 18px 0 28px; }
+  .pin-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    border: 2px solid rgba(255,255,255,0.7);
+    transition: all 0.15s;
+  }
+  .pin-dot.filled { background: white; transform: scale(1.1); }
+  .pin-dots.shake { animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-8px); }
+    40%,80% { transform: translateX(8px); }
+  }
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 16px;
+  }
+  .key {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    border: none; cursor: pointer;
+    font-size: 28px; font-weight: 700; color: white;
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .key:active { background: rgba(255,255,255,0.4); transform: scale(0.92); }
+  .key.key-fn { background: transparent; font-size: 14px; font-weight: 700; }
+  .key.key-fn:active { background: rgba(255,255,255,0.15); }
+  .lock-forgot {
+    margin-top: 28px; background: none; border: none;
+    color: rgba(255,255,255,0.85); font-size: 12px;
+    text-decoration: underline; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock-screen">
+  <div class="lock-logo">LIFT LOG</div>
+  <div class="lock-prompt" id="lock-prompt">パスコードを入力</div>
+  <div class="pin-dots" id="pin-dots">
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+  </div>
+  <div class="keypad">
+    <button class="key" onclick="lockPress('1')">1</button>
+    <button class="key" onclick="lockPress('2')">2</button>
+    <button class="key" onclick="lockPress('3')">3</button>
+    <button class="key" onclick="lockPress('4')">4</button>
+    <button class="key" onclick="lockPress('5')">5</button>
+    <button class="key" onclick="lockPress('6')">6</button>
+    <button class="key" onclick="lockPress('7')">7</button>
+    <button class="key" onclick="lockPress('8')">8</button>
+    <button class="key" onclick="lockPress('9')">9</button>
+    <button class="key key-fn" id="key-left"></button>
+    <button class="key" onclick="lockPress('0')">0</button>
+    <button class="key key-fn" onclick="lockDelete()">⌫</button>
+  </div>
+  <button class="lock-forgot" id="lock-forgot" onclick="lockForgot()" style="display:none;">パスコードを忘れた</button>
+</div>
+
+<header>
+  <div class="header-logo">LIFT LOG</div>
+  <div class="header-sub">あなたの成長を刻め</div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('log')">📝 記録</div>
+  <div class="tab" onclick="switchTab('progress')">📈 推移</div>
+  <div class="tab" onclick="switchTab('history')">📅 履歴</div>
+</div>
+
+<!-- LOG PANEL -->
+<div class="panel active" id="panel-log">
+  <div class="date-header" id="today-label"></div>
+
+  <div class="section-label">💪 筋力トレーニング</div>
+  <div id="strength-exercises"></div>
+  <button class="btn-add-exercise" onclick="addExercise('strength')">＋ 種目を追加</button>
+
+  <div class="section-label" style="margin-top:24px;">🏃 有酸素運動</div>
+  <div class="exercise-card">
+    <div class="cardio-row">
+      <div class="cardio-field">
+        <label>種目</label>
+        <input type="text" id="cardio-name" placeholder="ジョグ">
+      </div>
+      <div class="cardio-field">
+        <label>時間(分)</label>
+        <input type="number" id="cardio-time" placeholder="10">
+      </div>
+      <div class="cardio-field">
+        <label>距離(km)</label>
+        <input type="text" id="cardio-dist" placeholder="1.09">
+      </div>
+    </div>
+    <div style="margin-top:6px;">
+      <div class="cardio-field">
+        <label>メモ</label>
+        <input type="text" id="cardio-memo" placeholder="傾斜15度など">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-save" onclick="saveLog()">💾 今日のログを保存</button>
+  <div style="height:32px;"></div>
+</div>
+
+<!-- PROGRESS PANEL -->
+<div class="panel" id="panel-progress">
+  <div class="level-card">
+    <div class="level-label">CURRENT LEVEL</div>
+    <div class="level-name" id="level-name">ROOKIE</div>
+    <div class="level-bar-bg"><div class="level-bar" id="level-bar" style="width:0%"></div></div>
+    <div class="level-next" id="level-next"></div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-sessions">0</div>
+      <div class="stat-label">SESSIONS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-pr">0</div>
+      <div class="stat-label">PRs 達成</div>
+    </div>
+  </div>
+
+  <div class="section-label">種目別 重量推移</div>
+  <div class="exercise-tabs" id="ex-tabs"></div>
+  <div class="chart-card">
+    <div class="chart-title" id="chart-ex-name">—</div>
+    <div class="chart-subtitle" id="chart-ex-sub">記録を追加するとグラフが表示されます</div>
+    <canvas id="weightChart" height="180"></canvas>
+  </div>
+</div>
+
+<!-- HISTORY PANEL -->
+<div class="panel" id="panel-history">
+  <div id="history-list"></div>
+</div>
+
+<script>
+// ========== LOCK SCREEN ==========
+const PIN_LEN = 4;
+let lockMode;        // 'setup' | 'confirm' | 'unlock'
+let lockEntry = '';  // current digits
+let lockFirst = '';  // first entry during setup
+
+function hashPin(pin) {
+  // 簡易ハッシュ（端末内ロック用。平文保存を避けるため）
+  let h = 5381;
+  const salt = 'liftlog::' + pin;
+  for (let i = 0; i < salt.length; i++) h = ((h << 5) + h + salt.charCodeAt(i)) >>> 0;
+  return h.toString(16);
+}
+
+function initLock() {
+  const stored = localStorage.getItem('liftlock');
+  if (stored) {
+    lockMode = 'unlock';
+    setLockPrompt('パスコードを入力');
+    document.getElementById('lock-forgot').style.display = 'block';
+  } else {
+    lockMode = 'setup';
+    setLockPrompt('新しいパスコードを設定（4桁）');
+  }
+  renderPinDots();
+}
+
+function setLockPrompt(text, isError) {
+  const p = document.getElementById('lock-prompt');
+  p.textContent = text;
+  p.classList.toggle('lock-error', !!isError);
+}
+
+function renderPinDots() {
+  document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => {
+    d.classList.toggle('filled', i < lockEntry.length);
+  });
+}
+
+function lockPress(digit) {
+  if (lockEntry.length >= PIN_LEN) return;
+  lockEntry += digit;
+  renderPinDots();
+  if (lockEntry.length === PIN_LEN) setTimeout(processLockEntry, 150);
+}
+
+function lockDelete() {
+  lockEntry = lockEntry.slice(0, -1);
+  renderPinDots();
+}
+
+function processLockEntry() {
+  if (lockMode === 'setup') {
+    lockFirst = lockEntry;
+    lockEntry = '';
+    lockMode = 'confirm';
+    setLockPrompt('確認のためもう一度入力');
+    renderPinDots();
+  } else if (lockMode === 'confirm') {
+    if (lockEntry === lockFirst) {
+      localStorage.setItem('liftlock', hashPin(lockEntry));
+      unlockApp();
+    } else {
+      shakeError('一致しません。もう一度設定してください');
+      lockMode = 'setup';
+      lockFirst = '';
+      setTimeout(() => setLockPrompt('新しいパスコードを設定（4桁）'), 900);
+    }
+  } else { // unlock
+    if (hashPin(lockEntry) === localStorage.getItem('liftlock')) {
+      unlockApp();
+    } else {
+      shakeError('パスコードが違います');
+    }
+  }
+}
+
+function shakeError(msg) {
+  setLockPrompt(msg, true);
+  const dots = document.getElementById('pin-dots');
+  dots.classList.add('shake');
+  setTimeout(() => dots.classList.remove('shake'), 400);
+  lockEntry = '';
+  setTimeout(renderPinDots, 200);
+}
+
+function unlockApp() {
+  document.getElementById('lock-screen').classList.add('hidden');
+  lockEntry = '';
+}
+
+function lockForgot() {
+  if (confirm('パスコードをリセットしますか？\n※トレーニング記録はそのまま残ります。新しいパスコードを設定できます。')) {
+    localStorage.removeItem('liftlock');
+    lockEntry = '';
+    lockFirst = '';
+    lockMode = 'setup';
+    document.getElementById('lock-forgot').style.display = 'none';
+    setLockPrompt('新しいパスコードを設定（4桁）');
+    renderPinDots();
+  }
+}
+
+// 物理キーボードでも入力可能に
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('lock-screen').classList.contains('hidden')) return;
+  if (e.key >= '0' && e.key <= '9') lockPress(e.key);
+  else if (e.key === 'Backspace') lockDelete();
+});
+
+initLock();
+
+// ========== STATE ==========
+let logs = JSON.parse(localStorage.getItem('liftlogs') || '[]');
+let exercises = [];
+let currentExChart = null;
+let currentExName = null;
+
+// ========== INIT ==========
+document.getElementById('today-label').textContent =
+  new Date().toLocaleDateString('ja-JP', {year:'numeric', month:'long', day:'numeric', weekday:'short'});
+
+addExercise('strength');
+renderProgress();
+
+// ========== TABS ==========
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['log','progress','history'][i] === name);
+  });
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name === 'progress') renderProgress();
+  if(name === 'history') renderHistory();
+}
+
+// ========== EXERCISE BUILDER ==========
+function addExercise(type) {
+  const id = Date.now();
+  exercises.push({ id, type, sets: [{}] });
+  renderExercises();
+}
+
+function addSet(exId) {
+  const ex = exercises.find(e => e.id === exId);
+  ex.sets.push({});
+  renderExercises();
+}
+
+function removeSet(exId, idx) {
+  const ex = exercises.find(e => e.id === exId);
+  if(ex.sets.length > 1) ex.sets.splice(idx, 1);
+  renderExercises();
+}
+
+function removeExercise(exId) {
+  exercises = exercises.filter(e => e.id !== exId);
+  renderExercises();
+}
+
+function renderExercises() {
+  const cont = document.getElementById('strength-exercises');
+  cont.innerHTML = '';
+  exercises.filter(e => e.type === 'strength').forEach(ex => {
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+    let setsHTML = ex.sets.map((s, i) => `
+      <div class="set-row">
+        <div><div class="set-num">${i+1}</div></div>
+        <input class="set-input" type="number" placeholder="10.2" step="0.1"
+          value="${s.kg||''}" onchange="setVal(${ex.id},${i},'kg',this.value)">
+        <input class="set-input" type="number" placeholder="7"
+          value="${s.reps||''}" onchange="setVal(${ex.id},${i},'reps',this.value)">
+        <div class="set-unit">× セット</div>
+        <button class="btn-del" onclick="removeSet(${ex.id},${i})">×</button>
+      </div>
+    `).join('');
+    card.innerHTML = `
+      <div class="exercise-name-row">
+        <input class="exercise-name-input" type="text" placeholder="種目名（例: Row）"
+          value="${ex.name||''}" onchange="setName(${ex.id},this.value)">
+        <button class="btn-del" onclick="removeExercise(${ex.id})" style="font-size:18px;">🗑</button>
+      </div>
+      <div class="sets-table">
+        <div class="sets-header">
+          <div></div><div>kg</div><div>回</div><div></div><div></div>
+        </div>
+        ${setsHTML}
+      </div>
+      <button class="btn-add-set" onclick="addSet(${ex.id})">＋ セット追加</button>
+    `;
+    cont.appendChild(card);
+  });
+}
+
+function setName(id, val) {
+  exercises.find(e => e.id === id).name = val;
+}
+function setVal(id, i, key, val) {
+  exercises.find(e => e.id === id).sets[i][key] = parseFloat(val);
+}
+
+// ========== SAVE ==========
+function saveLog() {
+  const today = new Date().toISOString().slice(0,10);
+  const strengthData = exercises.filter(e => e.type === 'strength').map(ex => ({
+    name: ex.name || '(名称未設定)',
+    sets: ex.sets.filter(s => s.kg && s.reps).map(s => ({kg: s.kg, reps: s.reps}))
+  })).filter(e => e.sets.length > 0);
+
+  const cardioData = {
+    name: document.getElementById('cardio-name').value || '',
+    time: document.getElementById('cardio-time').value || '',
+    dist: document.getElementById('cardio-dist').value || '',
+    memo: document.getElementById('cardio-memo').value || ''
+  };
+
+  if(strengthData.length === 0 && !cardioData.name) {
+    alert('種目を入力してから保存してください。');
+    return;
+  }
+
+  // Check PR
+  const newPRs = [];
+  strengthData.forEach(ex => {
+    const maxKg = Math.max(...ex.sets.map(s => s.kg));
+    const prevMax = getPreviousMax(ex.name);
+    if(prevMax === null || maxKg > prevMax) newPRs.push(ex.name);
+  });
+
+  // Save
+  logs = logs.filter(l => l.date !== today);
+  logs.push({ date: today, strength: strengthData, cardio: cardioData });
+  localStorage.setItem('liftlogs', JSON.stringify(logs));
+
+  if(newPRs.length > 0) showPRExplosion(newPRs);
+  else showSavedFeedback();
+
+  // Reset
+  exercises = [];
+  addExercise('strength');
+  document.getElementById('cardio-name').value = '';
+  document.getElementById('cardio-time').value = '';
+  document.getElementById('cardio-dist').value = '';
+  document.getElementById('cardio-memo').value = '';
+}
+
+function getPreviousMax(exName) {
+  const today = new Date().toISOString().slice(0,10);
+  let max = null;
+  logs.filter(l => l.date !== today).forEach(log => {
+    log.strength.filter(e => e.name === exName).forEach(e => {
+      e.sets.forEach(s => {
+        if(max === null || s.kg > max) max = s.kg;
+      });
+    });
+  });
+  return max;
+}
+
+function showSavedFeedback() {
+  const btn = document.querySelector('.btn-save');
+  const orig = btn.textContent;
+  btn.textContent = '✅ 保存しました！';
+  btn.style.background = 'linear-gradient(135deg, #22C55E, #16A34A)';
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.style.background = '';
+  }, 2000);
+}
+
+// ========== PR EXPLOSION ==========
+function showPRExplosion(names) {
+  const el = document.createElement('div');
+  el.className = 'pr-explosion';
+  el.innerHTML = `<div class="pr-text">🔥 NEW PR!</div>`;
+  document.body.appendChild(el);
+  spawnConfetti();
+  setTimeout(() => el.remove(), 1400);
+  showSavedFeedback();
+}
+
+function spawnConfetti() {
+  const colors = ['#FF6B00','#FFD600','#FF3D6B','#00E5FF','#76FF03'];
+  for(let i=0; i<30; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.top = Math.random()*40 + 'vh';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+    el.style.animationDelay = Math.random()*0.5 + 's';
+    el.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+}
+
+// ========== PROGRESS ==========
+const LEVELS = [
+  { name: 'ROOKIE', min: 0, max: 3 },
+  { name: 'LIFTER', min: 3, max: 10 },
+  { name: 'IRON', min: 10, max: 20 },
+  { name: 'BEAST', min: 20, max: 50 },
+  { name: 'LEGEND', min: 50, max: 9999 },
+];
+
+function renderProgress() {
+  const sessions = logs.length;
+  document.getElementById('stat-sessions').textContent = sessions;
+
+  // Count PRs
+  let prCount = 0;
+  const exNames = [...new Set(logs.flatMap(l => l.strength.map(e => e.name)))];
+  exNames.forEach(name => {
+    let maxSeen = null;
+    logs.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(log => {
+      log.strength.filter(e=>e.name===name).forEach(ex => {
+        const m = Math.max(...ex.sets.map(s=>s.kg));
+        if(maxSeen === null) { maxSeen = m; }
+        else if(m > maxSeen) { prCount++; maxSeen = m; }
+      });
+    });
+  });
+  document.getElementById('stat-pr').textContent = prCount;
+
+  // Level
+  const lvl = LEVELS.find(l => sessions >= l.min && sessions < l.max) || LEVELS[LEVELS.length-1];
+  const nextLvl = LEVELS[LEVELS.indexOf(lvl)+1];
+  document.getElementById('level-name').textContent = lvl.name;
+  if(nextLvl) {
+    const pct = ((sessions - lvl.min) / (nextLvl.min - lvl.min)) * 100;
+    document.getElementById('level-bar').style.width = Math.min(pct,100) + '%';
+    document.getElementById('level-next').textContent =
+      `次のレベル「${nextLvl.name}」まで あと ${nextLvl.min - sessions} セッション`;
+  } else {
+    document.getElementById('level-bar').style.width = '100%';
+    document.getElementById('level-next').textContent = 'MAX LEVEL 達成！';
+  }
+
+  // Exercise tabs
+  const tabCont = document.getElementById('ex-tabs');
+  tabCont.innerHTML = '';
+  if(exNames.length === 0) {
+    document.getElementById('chart-ex-sub').textContent = '記録を追加するとグラフが表示されます';
+    return;
+  }
+  exNames.forEach((name, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ex-tab' + (i===0?' active':'');
+    btn.textContent = name;
+    btn.onclick = () => {
+      document.querySelectorAll('.ex-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawChart(name);
+    };
+    tabCont.appendChild(btn);
+  });
+  drawChart(exNames[0]);
+}
+
+function drawChart(exName) {
+  document.getElementById('chart-ex-name').textContent = exName;
+  const sortedLogs = logs.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const dataPoints = sortedLogs
+    .filter(l => l.strength.some(e=>e.name===exName))
+    .map(l => {
+      const ex = l.strength.find(e=>e.name===exName);
+      const maxKg = Math.max(...ex.sets.map(s=>s.kg));
+      return { date: l.date.slice(5), kg: maxKg };
+    });
+
+  if(dataPoints.length === 0) {
+    document.getElementById('chart-ex-sub').textContent = 'まだ記録がありません';
+    return;
+  }
+
+  const maxKg = Math.max(...dataPoints.map(d=>d.kg));
+  const minKg = Math.min(...dataPoints.map(d=>d.kg));
+  document.getElementById('chart-ex-sub').textContent =
+    `最高記録: ${maxKg}kg ／ 記録回数: ${dataPoints.length}回`;
+
+  const canvas = document.getElementById('weightChart');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 320;
+  const H = 180;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  ctx.scale(2, 2);
+
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = { top: 20, right: 16, bottom: 32, left: 44 };
+  const chartW = W - pad.left - pad.right;
+  const chartH = H - pad.top - pad.bottom;
+
+  const range = maxKg - minKg || 1;
+  const yMin = Math.max(0, minKg - range * 0.3);
+  const yMax = maxKg + range * 0.3;
+
+  const toX = (i) => pad.left + (i / (dataPoints.length - 1 || 1)) * chartW;
+  const toY = (kg) => pad.top + chartH - ((kg - yMin) / (yMax - yMin)) * chartH;
+
+  // Grid
+  ctx.strokeStyle = '#F0F0F0';
+  ctx.lineWidth = 1;
+  for(let g=0; g<=4; g++) {
+    const y = pad.top + (g/4)*chartH;
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left+chartW, y); ctx.stroke();
+    const val = yMax - (g/4)*(yMax-yMin);
+    ctx.fillStyle = '#AAA';
+    ctx.font = '10px Noto Sans JP';
+    ctx.textAlign = 'right';
+    ctx.fillText(val.toFixed(1), pad.left-6, y+4);
+  }
+
+  // Fill
+  if(dataPoints.length > 1) {
+    const grad = ctx.createLinearGradient(0, pad.top, 0, pad.top+chartH);
+    grad.addColorStop(0, 'rgba(255,107,0,0.25)');
+    grad.addColorStop(1, 'rgba(255,107,0,0)');
+    ctx.beginPath();
+    ctx.moveTo(toX(0), toY(dataPoints[0].kg));
+    dataPoints.forEach((d,i) => {
+      if(i===0) return;
+      const px = toX(i-1), py = toY(dataPoints[i-1].kg);
+      const cx = toX(i), cy = toY(d.kg);
+      const mx = (px+cx)/2;
+      ctx.bezierCurveTo(mx, py, mx, cy, cx, cy);
+    });
+    ctx.lineTo(toX(dataPoints.length-1), pad.top+chartH);
+    ctx.lineTo(toX(0), pad.top+chartH);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
+  // Line
+  ctx.strokeStyle = '#FF6B00';
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  dataPoints.forEach((d,i) => {
+    if(i===0) { ctx.moveTo(toX(i), toY(d.kg)); return; }
+    const px = toX(i-1), py = toY(dataPoints[i-1].kg);
+    const cx = toX(i), cy = toY(d.kg);
+    const mx = (px+cx)/2;
+    ctx.bezierCurveTo(mx, py, mx, cy, cx, cy);
+  });
+  ctx.stroke();
+
+  // Points
+  dataPoints.forEach((d,i) => {
+    const x = toX(i), y = toY(d.kg);
+    const isPR = d.kg === maxKg;
+    ctx.beginPath();
+    ctx.arc(x, y, isPR ? 6 : 4, 0, Math.PI*2);
+    ctx.fillStyle = isPR ? '#FF3D6B' : '#FF6B00';
+    ctx.fill();
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    if(isPR) {
+      ctx.fillStyle = '#FF3D6B';
+      ctx.font = 'bold 9px Noto Sans JP';
+      ctx.textAlign = 'center';
+      ctx.fillText('PR!', x, y-10);
+    }
+  });
+
+  // X labels
+  ctx.fillStyle = '#AAA';
+  ctx.font = '9px Noto Sans JP';
+  ctx.textAlign = 'center';
+  const step = Math.ceil(dataPoints.length / 6);
+  dataPoints.forEach((d,i) => {
+    if(i % step === 0 || i === dataPoints.length-1) {
+      ctx.fillText(d.date, toX(i), H - 8);
+    }
+  });
+}
+
+// ========== HISTORY ==========
+function renderHistory() {
+  const cont = document.getElementById('history-list');
+  if(logs.length === 0) {
+    cont.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-text">まだ記録がありません。<br>「記録」タブからログを追加しよう！</div>
+    </div>`;
+    return;
+  }
+  cont.innerHTML = '';
+  [...logs].sort((a,b)=>b.date.localeCompare(a.date)).forEach(log => {
+    const card = document.createElement('div');
+    card.className = 'history-card';
+    let html = `<div class="history-date">
+      ${new Date(log.date+'T00:00:00').toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}
+    </div>`;
+    log.strength.forEach(ex => {
+      const maxKg = ex.sets.length > 0 ? Math.max(...ex.sets.map(s=>s.kg)) : 0;
+      const totalVol = ex.sets.reduce((a,s)=>a+s.kg*s.reps,0);
+      html += `<div class="history-item">
+        <span>${ex.name} (${ex.sets.length}セット)</span>
+        <span class="history-weight">最大 ${maxKg}kg</span>
+      </div>`;
+    });
+    if(log.cardio && log.cardio.name) {
+      html += `<div class="history-item">
+        <span>🏃 ${log.cardio.name}${log.cardio.time?` ${log.cardio.time}分`:''}${log.cardio.dist?` ${log.cardio.dist}km`:''}</span>
+        <span style="color:var(--mid);font-size:12px;">${log.cardio.memo||''}</span>
+      </div>`;
+    }
+    card.innerHTML = html;
+    cont.appendChild(card);
+  });
+}
+</script>
+</body>
+</html>
