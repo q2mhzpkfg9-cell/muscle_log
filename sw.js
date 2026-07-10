@@ -1,5 +1,5 @@
 // LIFT LOG Service Worker — オフライン対応
-const CACHE = 'liftlog-v1';
+const CACHE = 'liftlog-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -26,19 +26,41 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 取得：キャッシュ優先、無ければ取得して実行時キャッシュ、オフライン時は本体へフォールバック
+// 取得戦略
+// - HTML（本体）：ネット優先。オンラインなら常に最新を取得＆キャッシュ更新、
+//   オフライン時のみキャッシュへフォールバック → アプリ更新が自動で反映される
+// - 画像などその他アセット：キャッシュ優先（表示が速い）
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((resp) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+
+  const isHTML = req.mode === 'navigate' ||
+    (req.headers.get('accept') || '').includes('text/html');
+
+  if (isHTML) {
+    // network-first
+    e.respondWith(
+      fetch(req).then((resp) => {
         if (resp && resp.status === 200 && (resp.type === 'basic' || resp.type === 'cors')) {
           const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          caches.open(CACHE).then((c) => c.put(req, copy));
         }
         return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+    );
+  } else {
+    // cache-first
+    e.respondWith(
+      caches.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((resp) => {
+          if (resp && resp.status === 200 && (resp.type === 'basic' || resp.type === 'cors')) {
+            const copy = resp.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return resp;
+        });
+      })
+    );
+  }
 });
