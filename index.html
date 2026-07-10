@@ -91,12 +91,13 @@
     flex: 1;
     padding: 14px 0;
     text-align: center;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--mid);
     cursor: pointer;
     border-bottom: 3px solid transparent;
     transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
   }
   .tab.active {
     color: var(--orange);
@@ -108,12 +109,82 @@
   .panel.active { display: block; }
 
   /* LOG PANEL */
+  .date-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
   .date-header {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
+    font-size: 24px;
     color: var(--dark);
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+  }
+  .date-input {
+    border: 1.5px solid #EBEBEB;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    outline: none;
+  }
+  .date-input:focus { border-color: var(--orange); }
+
+  .edit-banner {
+    background: #FFF3E8;
+    border: 1.5px solid var(--orange);
+    color: var(--orange);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
     margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .edit-banner button {
+    background: var(--orange); color: #fff; border: none;
+    border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+    cursor: pointer; font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  /* RECOMMENDATION BANNER */
+  .reco-banner {
+    background: linear-gradient(135deg, var(--dark) 0%, #2D2D50 100%);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .reco-title { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+  .reco-focus {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px; letter-spacing: 2px; margin-top: 2px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .reco-parts {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    -webkit-text-fill-color: rgba(255,255,255,0.8); color: rgba(255,255,255,0.8);
+  }
+  .reco-sub { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 4px; }
+  .reco-week { margin-top: 12px; }
+  .reco-week > span { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); }
+  .reco-week-bar {
+    background: rgba(255,255,255,0.15); border-radius: 999px; height: 7px; margin-top: 6px; overflow: hidden;
+  }
+  .reco-week-bar > div {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    transition: width 0.6s ease;
   }
 
   .section-label {
@@ -124,6 +195,27 @@
     color: var(--orange);
     margin: 20px 0 8px;
   }
+
+  /* FOCUS CHIPS */
+  .focus-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .focus-chip {
+    border: 2px solid #EBEBEB;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    text-align: left;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .focus-chip .chip-name { font-size: 13px; font-weight: 700; color: var(--dark); display: block; }
+  .focus-chip .chip-sub { font-size: 10px; color: var(--mid); display: block; margin-top: 1px; }
+  .focus-chip.active {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+  }
+  .focus-chip.active .chip-name, .focus-chip.active .chip-sub { color: #fff; }
 
   .exercise-card {
     background: var(--card);
@@ -388,6 +480,18 @@
     margin-bottom: 8px;
     display: flex; align-items: center; justify-content: space-between;
   }
+  .hist-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hist-focus-badge {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 0;
+    color: var(--orange); background: #FFF3E8;
+    border-radius: 6px; padding: 3px 7px;
+  }
+  .hist-actions { display: flex; gap: 2px; }
+  .hist-actions button {
+    background: none; border: none; cursor: pointer; font-size: 15px; padding: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
   .history-item {
     font-size: 13px;
     color: var(--mid);
@@ -450,6 +554,75 @@
     transition: width 0.8s cubic-bezier(0.17, 0.89, 0.32, 1.28);
   }
   .level-next { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* PLAN PANEL */
+  .goal-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 8px;
+  }
+  .goal-input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .goal-input-row label { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .goal-num {
+    width: 64px; text-align: center;
+    border: 1.5px solid #EBEBEB; border-radius: 10px; padding: 8px;
+    font-size: 18px; font-weight: 900; font-family: 'Noto Sans JP', sans-serif;
+    color: var(--orange); outline: none;
+  }
+  .goal-num:focus { border-color: var(--orange); }
+  .goal-progress-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: var(--mid);
+  }
+  .goal-progress-num b { color: var(--orange); font-size: 22px; }
+  .week-bar-bg { background: #EFEFEF; border-radius: 999px; height: 10px; margin: 8px 0 6px; overflow: hidden; }
+  .week-bar { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--yellow)); transition: width 0.6s ease; }
+  .week-msg { font-size: 12px; font-weight: 700; color: var(--dark); }
+
+  .split-opt {
+    display: block; width: 100%; text-align: left;
+    background: var(--white); border: 2px solid #EBEBEB; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif; transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .split-opt.active { border-color: var(--orange); background: #FFF9F3; }
+  .split-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+  .split-days { font-size: 11px; color: var(--mid); margin-top: 2px; }
+  .split-opt.active .split-name { color: var(--orange); }
+
+  /* CALENDAR */
+  .cal-card {
+    background: var(--white); border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 12px;
+  }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cal-month { font-size: 15px; font-weight: 900; color: var(--dark); }
+  .cal-nav {
+    background: #F3F3F3; border: none; width: 32px; height: 32px; border-radius: 8px;
+    font-size: 16px; cursor: pointer; color: var(--dark);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cal-nav:active { background: #E5E5E5; }
+  .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-weekdays div { text-align: center; font-size: 10px; font-weight: 700; color: var(--mid); padding-bottom: 4px; }
+  .cal-weekdays .sat { color: #3B82F6; }
+  .cal-weekdays .sun { color: var(--pink); }
+  .cal-cell {
+    aspect-ratio: 1 / 1; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; font-size: 12px; font-weight: 700; color: var(--dark);
+  }
+  .cal-cell.empty { visibility: hidden; }
+  .cal-cell.has-log {
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    color: #fff; cursor: pointer;
+  }
+  .cal-cell.today { outline: 2px solid var(--dark); outline-offset: -2px; }
+  .cal-dot { display: none; }
+  .cal-legend { display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 11px; color: var(--mid); }
+  .cal-legend .swatch { width: 14px; height: 14px; border-radius: 4px; background: linear-gradient(135deg, var(--orange), var(--yellow)); }
 
   .confetti-piece {
     position: fixed;
@@ -561,13 +734,26 @@
   <div class="tab active" onclick="switchTab('log')">📝 記録</div>
   <div class="tab" onclick="switchTab('progress')">📈 推移</div>
   <div class="tab" onclick="switchTab('history')">📅 履歴</div>
+  <div class="tab" onclick="switchTab('plan')">🎯 目標</div>
 </div>
 
 <!-- LOG PANEL -->
 <div class="panel active" id="panel-log">
-  <div class="date-header" id="today-label"></div>
+  <div class="date-row">
+    <div class="date-header" id="today-label"></div>
+    <input type="date" id="log-date" class="date-input" onchange="onDateChange()">
+  </div>
+  <div class="edit-banner" id="edit-banner" style="display:none;">
+    <span id="edit-banner-text">✏️ この日の記録を編集中</span>
+    <button onclick="goToToday()">今日に戻る</button>
+  </div>
 
-  <div class="section-label">💪 筋力トレーニング</div>
+  <div class="reco-banner" id="reco-banner"></div>
+
+  <div class="section-label">🎯 今日の部位（ローテーション）</div>
+  <div class="focus-chips" id="focus-chips"></div>
+
+  <div class="section-label" style="margin-top:20px;">💪 筋力トレーニング</div>
   <div id="strength-exercises"></div>
   <button class="btn-add-exercise" onclick="addExercise('strength')">＋ 種目を追加</button>
 
@@ -595,7 +781,7 @@
     </div>
   </div>
 
-  <button class="btn-save" onclick="saveLog()">💾 今日のログを保存</button>
+  <button class="btn-save" onclick="saveLog()">💾 ログを保存</button>
   <div style="height:32px;"></div>
 </div>
 
@@ -631,6 +817,41 @@
 <!-- HISTORY PANEL -->
 <div class="panel" id="panel-history">
   <div id="history-list"></div>
+</div>
+
+<!-- PLAN PANEL -->
+<div class="panel" id="panel-plan">
+  <div class="reco-banner" id="plan-reco"></div>
+
+  <div class="section-label">週の目標回数</div>
+  <div class="goal-card">
+    <div class="goal-input-row">
+      <label>週</label>
+      <input type="number" id="goal-num" class="goal-num" min="1" max="7" value="3" onchange="setWeeklyGoal(this.value)">
+      <label>回</label>
+      <span class="goal-progress-num" style="margin-left:auto;">今週 <b id="week-count">0</b> / <span id="week-goal-label">3</span></span>
+    </div>
+    <div class="week-bar-bg"><div class="week-bar" id="week-bar" style="width:0%"></div></div>
+    <div class="week-msg" id="week-msg"></div>
+  </div>
+
+  <div class="section-label">トレーニング分割（ローテーション）</div>
+  <div id="split-options"></div>
+
+  <div class="section-label">カレンダー</div>
+  <div class="cal-card">
+    <div class="cal-head">
+      <button class="cal-nav" onclick="calNav(-1)">‹</button>
+      <div class="cal-month" id="cal-month"></div>
+      <button class="cal-nav" onclick="calNav(1)">›</button>
+    </div>
+    <div class="cal-weekdays">
+      <div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div class="sat">土</div><div class="sun">日</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend"><span class="swatch"></span> トレーニングした日（タップで編集）</div>
+  </div>
+  <div style="height:32px;"></div>
 </div>
 
 <script>
@@ -746,49 +967,168 @@ document.addEventListener('keydown', (e) => {
 
 initLock();
 
+// ========== DATE HELPERS ==========
+function fmtDate(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function todayStr() { return fmtDate(new Date()); }
+function parseDate(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function daysBetween(a, b) { return Math.round((parseDate(b) - parseDate(a)) / 86400000); }
+function jpDate(s, opts) {
+  return new Date(s+'T00:00:00').toLocaleDateString('ja-JP', opts || {year:'numeric', month:'long', day:'numeric', weekday:'short'});
+}
+// 今週（月曜始まり）の範囲
+function weekRange() {
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7; // Mon=0
+  const mon = new Date(now); mon.setDate(now.getDate() - dow); mon.setHours(0,0,0,0);
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6); sun.setHours(23,59,59,999);
+  return [mon, sun];
+}
+
+// ========== SPLIT PRESETS ==========
+const PART_LABELS = { chest:'胸', back:'背中', legs:'脚', shoulders:'肩', arms:'腕', core:'体幹' };
+const SPLITS = {
+  fullbody: { name: '全身（週2〜3回向け）', days: [
+    { label: '全身', parts: ['chest','back','legs','shoulders','arms'] }
+  ]},
+  ul: { name: '上半身・下半身 2分割', days: [
+    { label: '上半身', parts: ['chest','back','shoulders','arms'] },
+    { label: '下半身', parts: ['legs','core'] }
+  ]},
+  ppl: { name: 'Push / Pull / Legs', days: [
+    { label: 'Push（胸・肩・三頭）', parts: ['chest','shoulders','arms'] },
+    { label: 'Pull（背中・二頭）', parts: ['back','arms'] },
+    { label: 'Legs（脚・体幹）', parts: ['legs','core'] }
+  ]},
+  bodypart: { name: '部位別 5分割', days: [
+    { label: '胸', parts: ['chest'] },
+    { label: '背中', parts: ['back'] },
+    { label: '脚', parts: ['legs'] },
+    { label: '肩', parts: ['shoulders'] },
+    { label: '腕', parts: ['arms'] }
+  ]}
+};
+
 // ========== STATE ==========
 let logs = JSON.parse(localStorage.getItem('liftlogs') || '[]');
+let plan = loadPlan();
 let exercises = [];
-let currentExChart = null;
-let currentExName = null;
+let selectedFocus = null;   // 今日選んだローテーション日のラベル
+let selectedParts = [];
+let calMonth = null;        // {y, m}
+let _uid = 1;
+function uid() { return _uid++; }
+
+function loadPlan() {
+  const p = JSON.parse(localStorage.getItem('liftplan') || 'null');
+  const base = { weeklyGoal: 3, splitKey: 'ppl' };
+  if (p) { base.weeklyGoal = p.weeklyGoal || 3; base.splitKey = SPLITS[p.splitKey] ? p.splitKey : 'ppl'; }
+  return base;
+}
+function savePlan() { localStorage.setItem('liftplan', JSON.stringify(plan)); }
+function saveLogs() { localStorage.setItem('liftlogs', JSON.stringify(logs)); }
 
 // ========== INIT ==========
-document.getElementById('today-label').textContent =
-  new Date().toLocaleDateString('ja-JP', {year:'numeric', month:'long', day:'numeric', weekday:'short'});
-
-addExercise('strength');
-renderProgress();
+document.getElementById('log-date').value = todayStr();
+loadDateIntoForm(todayStr());
+renderReco();
 
 // ========== TABS ==========
 function switchTab(name) {
   document.querySelectorAll('.tab').forEach((t,i) => {
-    t.classList.toggle('active', ['log','progress','history'][i] === name);
+    t.classList.toggle('active', ['log','progress','history','plan'][i] === name);
   });
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-'+name).classList.add('active');
+  if(name === 'log') renderReco();
   if(name === 'progress') renderProgress();
   if(name === 'history') renderHistory();
+  if(name === 'plan') renderPlan();
+}
+
+// ========== DATE / EDIT ==========
+function updateDateLabel(dateStr) {
+  document.getElementById('today-label').textContent = jpDate(dateStr, {month:'long', day:'numeric', weekday:'short'});
+}
+
+function onDateChange() {
+  const d = document.getElementById('log-date').value || todayStr();
+  loadDateIntoForm(d);
+}
+
+function goToToday() {
+  document.getElementById('log-date').value = todayStr();
+  loadDateIntoForm(todayStr());
+}
+
+// 選んだ日付の既存ログをフォームに読み込む（無ければ新規）
+function loadDateIntoForm(dateStr) {
+  updateDateLabel(dateStr);
+  const existing = logs.find(l => l.date === dateStr);
+  exercises = [];
+
+  if (existing) {
+    document.getElementById('edit-banner').style.display = 'flex';
+    document.getElementById('edit-banner-text').textContent = '✏️ ' + jpDate(dateStr, {month:'long', day:'numeric'}) + ' の記録を編集中';
+    (existing.strength || []).forEach(ex => {
+      exercises.push({ id: uid(), type: 'strength', name: ex.name, sets: ex.sets.map(s => ({kg: s.kg, reps: s.reps})) });
+    });
+    if (exercises.length === 0) addExercise('strength'); else renderExercises();
+    const c = existing.cardio || {};
+    document.getElementById('cardio-name').value = c.name || '';
+    document.getElementById('cardio-time').value = c.time || '';
+    document.getElementById('cardio-dist').value = c.dist || '';
+    document.getElementById('cardio-memo').value = c.memo || '';
+    selectedFocus = existing.focus || null;
+    selectedParts = existing.parts || [];
+  } else {
+    document.getElementById('edit-banner').style.display = 'none';
+    addExercise('strength');
+    document.getElementById('cardio-name').value = '';
+    document.getElementById('cardio-time').value = '';
+    document.getElementById('cardio-dist').value = '';
+    document.getElementById('cardio-memo').value = '';
+    selectedFocus = null;
+    selectedParts = [];
+  }
+  renderFocusChips();
+}
+
+// ========== FOCUS CHIPS ==========
+function renderFocusChips() {
+  const cont = document.getElementById('focus-chips');
+  const split = SPLITS[plan.splitKey];
+  cont.innerHTML = split.days.map(d => `
+    <button class="focus-chip ${selectedFocus === d.label ? 'active' : ''}" onclick="selectFocus('${d.label.replace(/'/g,"\\'")}')">
+      <span class="chip-name">${d.label}</span>
+      <span class="chip-sub">${d.parts.map(p => PART_LABELS[p]).join('・')}</span>
+    </button>`).join('');
+}
+function selectFocus(label) {
+  const day = SPLITS[plan.splitKey].days.find(d => d.label === label);
+  if (selectedFocus === label) { // トグルで解除
+    selectedFocus = null; selectedParts = [];
+  } else {
+    selectedFocus = label; selectedParts = day ? day.parts.slice() : [];
+  }
+  renderFocusChips();
 }
 
 // ========== EXERCISE BUILDER ==========
 function addExercise(type) {
-  const id = Date.now();
-  exercises.push({ id, type, sets: [{}] });
+  exercises.push({ id: uid(), type, sets: [{}] });
   renderExercises();
 }
-
 function addSet(exId) {
-  const ex = exercises.find(e => e.id === exId);
-  ex.sets.push({});
+  exercises.find(e => e.id === exId).sets.push({});
   renderExercises();
 }
-
 function removeSet(exId, idx) {
   const ex = exercises.find(e => e.id === exId);
   if(ex.sets.length > 1) ex.sets.splice(idx, 1);
   renderExercises();
 }
-
 function removeExercise(exId) {
   exercises = exercises.filter(e => e.id !== exId);
   renderExercises();
@@ -803,10 +1143,10 @@ function renderExercises() {
     let setsHTML = ex.sets.map((s, i) => `
       <div class="set-row">
         <div><div class="set-num">${i+1}</div></div>
-        <input class="set-input" type="number" placeholder="10.2" step="0.1"
-          value="${s.kg||''}" onchange="setVal(${ex.id},${i},'kg',this.value)">
-        <input class="set-input" type="number" placeholder="7"
-          value="${s.reps||''}" onchange="setVal(${ex.id},${i},'reps',this.value)">
+        <input class="set-input" type="number" placeholder="10.2" step="0.1" inputmode="decimal"
+          value="${s.kg!=null?s.kg:''}" onchange="setVal(${ex.id},${i},'kg',this.value)">
+        <input class="set-input" type="number" placeholder="7" inputmode="numeric"
+          value="${s.reps!=null?s.reps:''}" onchange="setVal(${ex.id},${i},'reps',this.value)">
         <div class="set-unit">× セット</div>
         <button class="btn-del" onclick="removeSet(${ex.id},${i})">×</button>
       </div>
@@ -814,7 +1154,7 @@ function renderExercises() {
     card.innerHTML = `
       <div class="exercise-name-row">
         <input class="exercise-name-input" type="text" placeholder="種目名（例: Row）"
-          value="${ex.name||''}" onchange="setName(${ex.id},this.value)">
+          value="${ex.name?ex.name.replace(/"/g,'&quot;'):''}" onchange="setName(${ex.id},this.value)">
         <button class="btn-del" onclick="removeExercise(${ex.id})" style="font-size:18px;">🗑</button>
       </div>
       <div class="sets-table">
@@ -829,16 +1169,15 @@ function renderExercises() {
   });
 }
 
-function setName(id, val) {
-  exercises.find(e => e.id === id).name = val;
-}
+function setName(id, val) { exercises.find(e => e.id === id).name = val; }
 function setVal(id, i, key, val) {
-  exercises.find(e => e.id === id).sets[i][key] = parseFloat(val);
+  const v = parseFloat(val);
+  exercises.find(e => e.id === id).sets[i][key] = isNaN(v) ? undefined : v;
 }
 
 // ========== SAVE ==========
 function saveLog() {
-  const today = new Date().toISOString().slice(0,10);
+  const date = document.getElementById('log-date').value || todayStr();
   const strengthData = exercises.filter(e => e.type === 'strength').map(ex => ({
     name: ex.name || '(名称未設定)',
     sets: ex.sets.filter(s => s.kg && s.reps).map(s => ({kg: s.kg, reps: s.reps}))
@@ -856,39 +1195,33 @@ function saveLog() {
     return;
   }
 
-  // Check PR
+  // Check PR（過去の同種目の最大重量を超えたか）
   const newPRs = [];
   strengthData.forEach(ex => {
     const maxKg = Math.max(...ex.sets.map(s => s.kg));
-    const prevMax = getPreviousMax(ex.name);
+    const prevMax = getPreviousMax(ex.name, date);
     if(prevMax === null || maxKg > prevMax) newPRs.push(ex.name);
   });
 
-  // Save
-  logs = logs.filter(l => l.date !== today);
-  logs.push({ date: today, strength: strengthData, cardio: cardioData });
-  localStorage.setItem('liftlogs', JSON.stringify(logs));
+  // Save（同じ日付は上書き＝編集）
+  logs = logs.filter(l => l.date !== date);
+  logs.push({ date, strength: strengthData, cardio: cardioData, focus: selectedFocus, parts: selectedParts });
+  saveLogs();
 
   if(newPRs.length > 0) showPRExplosion(newPRs);
   else showSavedFeedback();
 
-  // Reset
-  exercises = [];
-  addExercise('strength');
-  document.getElementById('cardio-name').value = '';
-  document.getElementById('cardio-time').value = '';
-  document.getElementById('cardio-dist').value = '';
-  document.getElementById('cardio-memo').value = '';
+  // 保存した日を編集状態で再表示
+  loadDateIntoForm(date);
+  renderReco();
 }
 
-function getPreviousMax(exName) {
-  const today = new Date().toISOString().slice(0,10);
+// 指定日より前の最大重量
+function getPreviousMax(exName, date) {
   let max = null;
-  logs.filter(l => l.date !== today).forEach(log => {
-    log.strength.filter(e => e.name === exName).forEach(e => {
-      e.sets.forEach(s => {
-        if(max === null || s.kg > max) max = s.kg;
-      });
+  logs.filter(l => l.date < date).forEach(log => {
+    (log.strength||[]).filter(e => e.name === exName).forEach(e => {
+      e.sets.forEach(s => { if(max === null || s.kg > max) max = s.kg; });
     });
   });
   return max;
@@ -899,10 +1232,7 @@ function showSavedFeedback() {
   const orig = btn.textContent;
   btn.textContent = '✅ 保存しました！';
   btn.style.background = 'linear-gradient(135deg, #22C55E, #16A34A)';
-  setTimeout(() => {
-    btn.textContent = orig;
-    btn.style.background = '';
-  }, 2000);
+  setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 2000);
 }
 
 // ========== PR EXPLOSION ==========
@@ -932,6 +1262,61 @@ function spawnConfetti() {
   }
 }
 
+// ========== RECOMMENDATION ==========
+function sessionsThisWeek() {
+  const [mon, sun] = weekRange();
+  return logs.filter(l => { const d = parseDate(l.date); return d >= mon && d <= sun; }).length;
+}
+
+function getRecommendation() {
+  const split = SPLITS[plan.splitKey];
+  const today = todayStr();
+  // ローテーション日ごとの「最後に実施した日」
+  const lastByFocus = {};
+  logs.forEach(l => {
+    if(l.focus) {
+      if(!lastByFocus[l.focus] || l.date > lastByFocus[l.focus]) lastByFocus[l.focus] = l.date;
+    }
+  });
+  // 最も久しく実施していない日を選ぶ（未実施は順番優先で最上位）
+  let best = split.days[0], bestScore = -1;
+  split.days.forEach((d, i) => {
+    const last = lastByFocus[d.label];
+    const score = last ? daysBetween(last, today) : (100000 - i);
+    if(score > bestScore) { bestScore = score; best = d; }
+  });
+  const last = lastByFocus[best.label];
+  return {
+    focus: best,
+    daysSince: last ? daysBetween(last, today) : null,
+    weekDone: sessionsThisWeek(),
+    weekGoal: plan.weeklyGoal
+  };
+}
+
+function recoHTML() {
+  const r = getRecommendation();
+  const parts = r.focus.parts.map(p => PART_LABELS[p]).join('・');
+  let daysTxt;
+  if(r.daysSince === null) daysTxt = 'この部位はまだ未実施 — 始めどき！';
+  else if(r.daysSince === 0) daysTxt = '今日すでに実施済み 💪';
+  else daysTxt = `前回のこの部位から ${r.daysSince}日 経過`;
+  const wkPct = Math.min(100, r.weekGoal ? r.weekDone / r.weekGoal * 100 : 0);
+  const wkMsg = r.weekDone >= r.weekGoal ? '🎉 今週の目標達成！' : `目標まであと ${r.weekGoal - r.weekDone}回`;
+  return `
+    <div class="reco-title">🎯 今日のおすすめ</div>
+    <div class="reco-focus">${r.focus.label}<span class="reco-parts">${parts}</span></div>
+    <div class="reco-sub">${daysTxt}</div>
+    <div class="reco-week">
+      <span>今週 ${r.weekDone}/${r.weekGoal} 回 ・ ${wkMsg}</span>
+      <div class="reco-week-bar"><div style="width:${wkPct}%"></div></div>
+    </div>`;
+}
+
+function renderReco() {
+  document.getElementById('reco-banner').innerHTML = recoHTML();
+}
+
 // ========== PROGRESS ==========
 const LEVELS = [
   { name: 'ROOKIE', min: 0, max: 3 },
@@ -947,11 +1332,11 @@ function renderProgress() {
 
   // Count PRs
   let prCount = 0;
-  const exNames = [...new Set(logs.flatMap(l => l.strength.map(e => e.name)))];
+  const exNames = [...new Set(logs.flatMap(l => (l.strength||[]).map(e => e.name)))];
   exNames.forEach(name => {
     let maxSeen = null;
     logs.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(log => {
-      log.strength.filter(e=>e.name===name).forEach(ex => {
+      (log.strength||[]).filter(e=>e.name===name).forEach(ex => {
         const m = Math.max(...ex.sets.map(s=>s.kg));
         if(maxSeen === null) { maxSeen = m; }
         else if(m > maxSeen) { prCount++; maxSeen = m; }
@@ -978,7 +1363,11 @@ function renderProgress() {
   const tabCont = document.getElementById('ex-tabs');
   tabCont.innerHTML = '';
   if(exNames.length === 0) {
+    document.getElementById('chart-ex-name').textContent = '—';
     document.getElementById('chart-ex-sub').textContent = '記録を追加するとグラフが表示されます';
+    const canvas = document.getElementById('weightChart');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
     return;
   }
   exNames.forEach((name, i) => {
@@ -999,7 +1388,7 @@ function drawChart(exName) {
   document.getElementById('chart-ex-name').textContent = exName;
   const sortedLogs = logs.slice().sort((a,b)=>a.date.localeCompare(b.date));
   const dataPoints = sortedLogs
-    .filter(l => l.strength.some(e=>e.name===exName))
+    .filter(l => (l.strength||[]).some(e=>e.name===exName))
     .map(l => {
       const ex = l.strength.find(e=>e.name===exName);
       const maxKg = Math.max(...ex.sets.map(s=>s.kg));
@@ -1013,17 +1402,21 @@ function drawChart(exName) {
 
   const maxKg = Math.max(...dataPoints.map(d=>d.kg));
   const minKg = Math.min(...dataPoints.map(d=>d.kg));
-  document.getElementById('chart-ex-sub').textContent =
-    `最高記録: ${maxKg}kg ／ 記録回数: ${dataPoints.length}回`;
+  if(dataPoints.length === 1) {
+    document.getElementById('chart-ex-sub').textContent =
+      `記録: ${maxKg}kg（1回のみ）／ 別の日にも記録すると推移が線で見えます`;
+  } else {
+    document.getElementById('chart-ex-sub').textContent =
+      `最高記録: ${maxKg}kg ／ 記録回数: ${dataPoints.length}回`;
+  }
 
   const canvas = document.getElementById('weightChart');
   const ctx = canvas.getContext('2d');
-  const W = canvas.offsetWidth || 320;
+  const W = canvas.offsetWidth || canvas.parentElement.offsetWidth - 32 || 320;
   const H = 180;
   canvas.width = W * 2;
   canvas.height = H * 2;
-  ctx.scale(2, 2);
-
+  ctx.setTransform(2, 0, 0, 2, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
   const pad = { top: 20, right: 16, bottom: 32, left: 44 };
@@ -1034,7 +1427,8 @@ function drawChart(exName) {
   const yMin = Math.max(0, minKg - range * 0.3);
   const yMax = maxKg + range * 0.3;
 
-  const toX = (i) => pad.left + (i / (dataPoints.length - 1 || 1)) * chartW;
+  const single = dataPoints.length === 1;
+  const toX = (i) => single ? pad.left + chartW/2 : pad.left + (i / (dataPoints.length - 1)) * chartW;
   const toY = (kg) => pad.top + chartH - ((kg - yMin) / (yMax - yMin)) * chartH;
 
   // Grid
@@ -1072,18 +1466,20 @@ function drawChart(exName) {
   }
 
   // Line
-  ctx.strokeStyle = '#FF6B00';
-  ctx.lineWidth = 2.5;
-  ctx.lineJoin = 'round';
-  ctx.beginPath();
-  dataPoints.forEach((d,i) => {
-    if(i===0) { ctx.moveTo(toX(i), toY(d.kg)); return; }
-    const px = toX(i-1), py = toY(dataPoints[i-1].kg);
-    const cx = toX(i), cy = toY(d.kg);
-    const mx = (px+cx)/2;
-    ctx.bezierCurveTo(mx, py, mx, cy, cx, cy);
-  });
-  ctx.stroke();
+  if(dataPoints.length > 1) {
+    ctx.strokeStyle = '#FF6B00';
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    dataPoints.forEach((d,i) => {
+      if(i===0) { ctx.moveTo(toX(i), toY(d.kg)); return; }
+      const px = toX(i-1), py = toY(dataPoints[i-1].kg);
+      const cx = toX(i), cy = toY(d.kg);
+      const mx = (px+cx)/2;
+      ctx.bezierCurveTo(mx, py, mx, cy, cx, cy);
+    });
+    ctx.stroke();
+  }
 
   // Points
   dataPoints.forEach((d,i) => {
@@ -1130,12 +1526,19 @@ function renderHistory() {
   [...logs].sort((a,b)=>b.date.localeCompare(a.date)).forEach(log => {
     const card = document.createElement('div');
     card.className = 'history-card';
+    const focusBadge = log.focus ? `<span class="hist-focus-badge">${log.focus}</span>` : '';
     let html = `<div class="history-date">
-      ${new Date(log.date+'T00:00:00').toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}
+      <span class="hist-left">
+        <span>${jpDate(log.date, {month:'long', day:'numeric', weekday:'short'})}</span>
+        ${focusBadge}
+      </span>
+      <span class="hist-actions">
+        <button title="編集" onclick="editLog('${log.date}')">✏️</button>
+        <button title="削除" onclick="deleteLog('${log.date}')">🗑</button>
+      </span>
     </div>`;
-    log.strength.forEach(ex => {
+    (log.strength||[]).forEach(ex => {
       const maxKg = ex.sets.length > 0 ? Math.max(...ex.sets.map(s=>s.kg)) : 0;
-      const totalVol = ex.sets.reduce((a,s)=>a+s.kg*s.reps,0);
       html += `<div class="history-item">
         <span>${ex.name} (${ex.sets.length}セット)</span>
         <span class="history-weight">最大 ${maxKg}kg</span>
@@ -1150,6 +1553,101 @@ function renderHistory() {
     card.innerHTML = html;
     cont.appendChild(card);
   });
+}
+
+function editLog(date) {
+  switchTab('log');
+  document.querySelector('.tab').classList.add('active');
+  document.getElementById('log-date').value = date;
+  loadDateIntoForm(date);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function deleteLog(date) {
+  if(!confirm(jpDate(date, {month:'long', day:'numeric'}) + ' の記録を削除しますか？')) return;
+  logs = logs.filter(l => l.date !== date);
+  saveLogs();
+  renderHistory();
+  renderReco();
+  // 表示中の日を消したらフォームを更新
+  if(document.getElementById('log-date').value === date) loadDateIntoForm(date);
+}
+
+// ========== PLAN ==========
+function setWeeklyGoal(val) {
+  const n = Math.max(1, Math.min(7, parseInt(val) || 3));
+  plan.weeklyGoal = n;
+  savePlan();
+  document.getElementById('goal-num').value = n;
+  renderPlan();
+  renderReco();
+}
+
+function renderSplitOptions() {
+  const cont = document.getElementById('split-options');
+  cont.innerHTML = Object.entries(SPLITS).map(([k,v]) => `
+    <button class="split-opt ${plan.splitKey===k?'active':''}" onclick="setSplit('${k}')">
+      <div class="split-name">${v.name}</div>
+      <div class="split-days">${v.days.map(d=>d.label).join(' / ')}</div>
+    </button>`).join('');
+}
+function setSplit(key) {
+  if(!SPLITS[key]) return;
+  plan.splitKey = key;
+  savePlan();
+  renderSplitOptions();
+  renderFocusChips();
+  renderPlan();
+  renderReco();
+}
+
+function renderPlan() {
+  document.getElementById('plan-reco').innerHTML = recoHTML();
+
+  document.getElementById('goal-num').value = plan.weeklyGoal;
+  const wk = sessionsThisWeek();
+  document.getElementById('week-count').textContent = wk;
+  document.getElementById('week-goal-label').textContent = plan.weeklyGoal;
+  const pct = Math.min(100, plan.weeklyGoal ? wk/plan.weeklyGoal*100 : 0);
+  document.getElementById('week-bar').style.width = pct + '%';
+  document.getElementById('week-msg').textContent =
+    wk >= plan.weeklyGoal ? '🎉 今週の目標達成！ナイスワーク！' : `今週あと ${plan.weeklyGoal - wk}回でゴール`;
+
+  renderSplitOptions();
+  renderCalendar();
+}
+
+// ========== CALENDAR ==========
+function renderCalendar() {
+  if(!calMonth) { const n = new Date(); calMonth = { y: n.getFullYear(), m: n.getMonth() }; }
+  const { y, m } = calMonth;
+  const first = new Date(y, m, 1);
+  const startDow = (first.getDay() + 6) % 7; // Mon=0
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const logDates = new Set(logs.map(l => l.date));
+  const today = todayStr();
+
+  let cells = '';
+  for(let i=0; i<startDow; i++) cells += '<div class="cal-cell empty"></div>';
+  for(let d=1; d<=daysInMonth; d++) {
+    const ds = y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const has = logDates.has(ds);
+    const isToday = ds === today;
+    const cls = 'cal-cell' + (has?' has-log':'') + (isToday?' today':'');
+    const onclick = has ? `onclick="editLog('${ds}')"` : '';
+    cells += `<div class="${cls}" ${onclick}><span class="cal-num">${d}</span></div>`;
+  }
+  document.getElementById('cal-month').textContent = y + '年 ' + (m+1) + '月';
+  document.getElementById('cal-grid').innerHTML = cells;
+}
+
+function calNav(delta) {
+  let { y, m } = calMonth;
+  m += delta;
+  if(m < 0) { m = 11; y--; }
+  if(m > 11) { m = 0; y++; }
+  calMonth = { y, m };
+  renderCalendar();
 }
 </script>
 
