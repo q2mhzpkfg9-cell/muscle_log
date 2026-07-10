@@ -245,6 +245,22 @@
   .exercise-name-input:focus { border-bottom-color: var(--orange); }
   .exercise-name-input::placeholder { color: #CCC; font-weight: 400; }
 
+  .name-field { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .exercise-select {
+    width: 100%;
+    border: 1.5px solid #EBEBEB;
+    border-radius: 8px;
+    padding: 9px 8px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .exercise-select:focus { border-color: var(--orange); }
+
   .sets-table { width: 100%; }
   .sets-header {
     display: grid;
@@ -1010,6 +1026,16 @@ const SPLITS = {
   ]}
 };
 
+// 種目プルダウンの選択肢（部位ごと）
+const EXERCISE_PRESETS = {
+  '胸': ['ベンチプレス', 'インクラインベンチプレス', 'ダンベルプレス', 'ダンベルフライ', 'チェストプレス', 'ペックフライ', 'プッシュアップ'],
+  '背中': ['デッドリフト', 'ラットプルダウン', 'ローイング（ロー）', 'ワンハンドロー', '懸垂', 'バックエクステンション'],
+  '脚': ['スクワット', 'レッグプレス', 'レッグエクステンション', 'レッグカール', 'ランジ', 'カーフレイズ', 'ヒップスラスト'],
+  '肩': ['ショルダープレス', 'サイドレイズ', 'フロントレイズ', 'リアレイズ', 'アップライトロウ'],
+  '腕': ['アームカール', 'ダンベルカール', 'ハンマーカール', 'トライセプスエクステンション', 'ケーブルプッシュダウン', 'キックバック'],
+  '体幹': ['プランク', 'クランチ', 'レッグレイズ', 'アブローラー', 'ロシアンツイスト']
+};
+
 // ========== STATE ==========
 let logs = JSON.parse(localStorage.getItem('liftlogs') || '[]');
 let plan = loadPlan();
@@ -1115,6 +1141,53 @@ function selectFocus(label) {
   renderFocusChips();
 }
 
+// ========== EXERCISE PRESETS（プルダウン用） ==========
+function isPresetExercise(name) {
+  return Object.values(EXERCISE_PRESETS).some(arr => arr.includes(name));
+}
+
+function buildExerciseOptions(selectedName) {
+  let html = `<option value="" ${!selectedName?'selected':''}>種目を選ぶ…</option>`;
+  for (const [group, items] of Object.entries(EXERCISE_PRESETS)) {
+    html += `<optgroup label="${group}">`;
+    items.forEach(n => {
+      html += `<option value="${n}"${n===selectedName?' selected':''}>${n}</option>`;
+    });
+    html += '</optgroup>';
+  }
+  const customSel = (selectedName && !isPresetExercise(selectedName)) ? ' selected' : '';
+  html += `<option value="__custom__"${customSel}>✏️ その他（自由入力）</option>`;
+  return html;
+}
+
+function nameFieldHTML(ex) {
+  const name = ex.name || '';
+  const showCustom = name && !isPresetExercise(name);
+  const esc = name.replace(/"/g, '&quot;');
+  return `
+    <div class="name-field">
+      <select class="exercise-select" onchange="onSelectExercise(${ex.id}, this)">
+        ${buildExerciseOptions(name)}
+      </select>
+      <input class="exercise-name-input custom-name" type="text" placeholder="種目名を入力"
+        value="${showCustom?esc:''}" style="${showCustom?'':'display:none;'}"
+        onchange="setName(${ex.id}, this.value)">
+    </div>`;
+}
+
+function onSelectExercise(exId, selEl) {
+  const custom = selEl.parentElement.querySelector('.custom-name');
+  if (selEl.value === '__custom__') {
+    custom.style.display = '';
+    custom.value = '';
+    setName(exId, '');
+    custom.focus();
+  } else {
+    custom.style.display = 'none';
+    setName(exId, selEl.value);
+  }
+}
+
 // ========== EXERCISE BUILDER ==========
 function addExercise(type) {
   exercises.push({ id: uid(), type, sets: [{}] });
@@ -1153,8 +1226,7 @@ function renderExercises() {
     `).join('');
     card.innerHTML = `
       <div class="exercise-name-row">
-        <input class="exercise-name-input" type="text" placeholder="種目名（例: Row）"
-          value="${ex.name?ex.name.replace(/"/g,'&quot;'):''}" onchange="setName(${ex.id},this.value)">
+        ${nameFieldHTML(ex)}
         <button class="btn-del" onclick="removeExercise(${ex.id})" style="font-size:18px;">🗑</button>
       </div>
       <div class="sets-table">
