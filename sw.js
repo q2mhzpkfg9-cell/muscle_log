@@ -1,5 +1,5 @@
 // LIFT LOG Service Worker — オフライン対応
-const CACHE = 'liftlog-v2';
+const CACHE = 'liftlog-v3';
 const ASSETS = [
   './',
   './index.html',

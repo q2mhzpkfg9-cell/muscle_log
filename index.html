@@ -519,6 +519,20 @@
   .history-weight {
     font-weight: 700; color: var(--dark);
   }
+  .history-sets {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    padding: 0 0 7px 2px;
+    border-bottom: 1px solid #F3F3F3;
+  }
+  .history-sets:empty { display: none; }
+  .history-sets:last-child { border-bottom: none; }
+  .history-item:has(+ .history-sets) { border-bottom: none; padding-bottom: 2px; }
+  .hist-set {
+    font-size: 11px; font-weight: 700;
+    color: var(--mid); background: #F6F6F6;
+    border-radius: 6px; padding: 3px 7px;
+    white-space: nowrap;
+  }
 
   .empty-state {
     text-align: center;
@@ -1194,7 +1208,10 @@ function addExercise(type) {
   renderExercises();
 }
 function addSet(exId) {
-  exercises.find(e => e.id === exId).sets.push({});
+  const ex = exercises.find(e => e.id === exId);
+  // 直前のセットの kg / 回数 をコピーした状態で追加（毎回入力しなくていいように）
+  const prev = ex.sets[ex.sets.length - 1] || {};
+  ex.sets.push({ kg: prev.kg, reps: prev.reps });
   renderExercises();
 }
 function removeSet(exId, idx) {
@@ -1585,6 +1602,20 @@ function drawChart(exName) {
 }
 
 // ========== HISTORY ==========
+// 全セットを「60kg × 10回 × 3セット」の形で表示（同じ内容が続くセットはまとめる）
+function setsDetailHTML(sets) {
+  if(!sets || sets.length === 0) return '';
+  const groups = [];
+  sets.forEach(s => {
+    const last = groups[groups.length - 1];
+    if(last && last.kg === s.kg && last.reps === s.reps) last.count++;
+    else groups.push({ kg: s.kg, reps: s.reps, count: 1 });
+  });
+  return groups.map(g =>
+    `<span class="hist-set">${g.kg}kg × ${g.reps}回${g.count > 1 ? ` × ${g.count}セット` : ''}</span>`
+  ).join('');
+}
+
 function renderHistory() {
   const cont = document.getElementById('history-list');
   if(logs.length === 0) {
@@ -1614,7 +1645,8 @@ function renderHistory() {
       html += `<div class="history-item">
         <span>${ex.name} (${ex.sets.length}セット)</span>
         <span class="history-weight">最大 ${maxKg}kg</span>
-      </div>`;
+      </div>
+      <div class="history-sets">${setsDetailHTML(ex.sets)}</div>`;
     });
     if(log.cardio && log.cardio.name) {
       html += `<div class="history-item">
